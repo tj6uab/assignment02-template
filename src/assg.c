@@ -1,3 +1,4 @@
+/*fs*/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -187,7 +188,7 @@ int main(void) {
     char line[256];
     char *c;
     int sx, sy, ex, ey;
-
+    
     printf("Start:\n");
     if (fgets(line, sizeof line, stdin) == NULL) return 0;
     strip_newline(line);
@@ -195,7 +196,6 @@ int main(void) {
     sx = next_int(&c);
     sy = next_int(&c);
     printf("(%d, %d)\n", sx, sy);
-
     printf("End:\n");
     if (fgets(line, sizeof line, stdin) == NULL) return 0;
     strip_newline(line);
@@ -203,7 +203,6 @@ int main(void) {
     ex = next_int(&c);
     ey = next_int(&c);
     printf("(%d, %d)\n", ex, ey);
-
     printf("Walls:\n");
     int capW = INIT_CAP;
     int *wx = malloc(capW * sizeof(int));
@@ -268,9 +267,7 @@ int main(void) {
     ClosedList closed;
     heap_init(&open);
     closed_list_init(&closed);
-
-    heap_insert(&open,
-        create_node(sx, sy, 0, manhattan(sx, sy, ex, ey), NULL));
+    heap_insert(&open, create_node(sx, sy, 0, manhattan(sx, sy, ex, ey), NULL));
 
     int dx[4] = { -1, 1, 0, 0 };
     int dy[4] = { 0, 0, 1, -1 };
@@ -283,7 +280,6 @@ int main(void) {
         Node *cur = heap_extract_min(&open);
         closed_list_add(&closed, cur);
         printf("(%d, %d)\n", cur->x, cur->y);
-
         if (cur->x == ex && cur->y == ey) {
             printf("G\n");
             printf("Path:\n");
@@ -291,7 +287,6 @@ int main(void) {
             break;
         }
         printf("P\n");
-
         for (int k = 0; k < 4; k++) {
             int nx = cur->x + dx[k];
             int ny = cur->y + dy[k];
@@ -308,9 +303,7 @@ int main(void) {
                 if (new_g < nb->g)
                     heap_decrease_key(&open, idx, new_g, nb->h);
             } else {
-                heap_insert(&open,
-                    create_node(nx, ny, new_g,
-                                manhattan(nx, ny, ex, ey), cur));
+                heap_insert(&open, create_node(nx, ny, new_g, manhattan(nx, ny, ex, ey), cur));
             }
         }
     }
